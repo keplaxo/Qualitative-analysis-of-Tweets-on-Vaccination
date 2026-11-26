@@ -12,6 +12,9 @@ on:
 
 permissions:
   contents: read
+  # Allow the workflow to dispatch its own next controlled pass until midnight
+  # on 26 November. This permission does not permit repo content writes.
+  actions: write
 
 concurrency:
   group: vax-full-corpus-private-inference-20261019
@@ -20,7 +23,7 @@ concurrency:
 jobs:
   advance:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     steps:
       # Run the tested feature-branch controller; master stores the scheduler.
       - uses: actions/checkout@v4
@@ -40,12 +43,64 @@ jobs:
             vax-private-shards-v1-
       - name: Preflight Python controller syntax
         run: python -m py_compile scripts/advance_full_corpus.py
-      - name: Revalidate Kaggle reports with safe retry and submit at most one GPU stage
+      - name: Today-only accelerated checkpoint and controlled progress loop
+        id: drive
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
-        run: python scripts/advance_full_corpus.py
+          # 23:45 in Africa/Nairobi on 26 Nov 2026. Normal schedule survives.
+          ACCELERATION_END_UTC: "2026-11-26T20:45:00Z"
+        shell: bash
+        run: |
+          set -euo pipefail
+          deadline=$(date -u -d "$ACCELERATION_END_UTC" +%s)
+          if (( $(date -u +%s) >= deadline )); then
+            echo "FULL_CORPUS_NORMAL_SCHEDULE_ONE_PASS"
+            python scripts/advance_full_corpus.py
+            echo "continue=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # Check every four minutes within a single controlled runner. Preserve
+          # the controller's one-new-GPU-per-pass and two-active-GPU limits.
+          for attempt in $(seq 1 8); do
+            log=$(mktemp)
+            if ! python scripts/advance_full_corpus.py 2>&1 | tee "$log"; then
+              echo "FULL_CORPUS_ACCELERATION_HALTED_CONTROLLER_ERROR"
+              rm -f "$log"
+              exit 1
+            fi
+            if grep -q '^FULL_CORPUS_RESEARCH_FINISHED' "$log"; then
+              echo "FULL_CORPUS_ACCELERATION_FINISHED"
+              echo "continue=false" >> "$GITHUB_OUTPUT"
+              rm -f "$log"
+              exit 0
+            fi
+            if grep -Eq '^FULL_CORPUS_BLOCKED_|^FULL_CORPUS_GPU_QUOTA_PAUSED' "$log"; then
+              echo "FULL_CORPUS_ACCELERATION_PAUSED_FOR_REVIEW_OR_QUOTA"
+              echo "continue=false" >> "$GITHUB_OUTPUT"
+              rm -f "$log"
+              exit 0
+            fi
+            rm -f "$log"
+            if (( $(date -u +%s) >= deadline )); then
+              echo "continue=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            if (( attempt < 8 )); then sleep 240; fi
+          done
+          if (( $(date -u +%s) < deadline )); then
+            echo "continue=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "continue=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Chain the next controlled pass until today's deadline
+        if: steps.drive.outputs.continue == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method POST "repos/${{ github.repository }}/actions/workflows/vax-full-corpus-inference.yml/dispatches" -f ref=master
       - name: Save validated-shard checkpoint
         if: ${{ always() && hashFiles('.vax_state/full_corpus_verified.json') != '' }}
         uses: actions/cache/save@v4
