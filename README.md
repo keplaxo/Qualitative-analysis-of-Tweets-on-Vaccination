@@ -7,6 +7,16 @@ I returned to an archived collection of vaccination-related tweets to investigat
 
 This public repository documents the research questions, data processing, model comparisons, failed attempts, workflow repairs and current full-corpus analysis. It does **not** publish source tweets, identifiers or individual predictions, and it does **not** claim independent accuracy for vaccination stance.
 
+## 26 November 2026: accelerated completion attempt
+
+The [26 November 08:30 EAT controller run](https://github.com/keplaxo/Qualitative-analysis-of-Tweets-on-Vaccination/actions/runs/45761948718) validated **64/64 sentiment** and **56/64 exploratory stance** partitions, submitted stance shard 56, and submitted private CPU aggregation wave 13 (waves 0–12 had been completed). This checkpoint is historical; it is not a claim that the remaining tasks are finished.
+
+The previous best-effort three-times-hourly GitHub schedule was substantially delayed in practice. A [same-day accelerated controller run](https://github.com/keplaxo/Qualitative-analysis-of-Tweets-on-Vaccination/actions/runs/45805697524) is now active. It checks Kaggle every four minutes during bounded runner sessions and requests the next workflow run automatically, with an explicit **26 November 23:45 Africa/Nairobi cutoff for repeated dispatches**. The normal scheduled controller resumes after that cutoff. The [one-time authenticated relay test](https://github.com/keplaxo/Qualitative-analysis-of-Tweets-on-Vaccination/actions/runs/45805830588) succeeded and created a queued workflow_dispatch run; the temporary test workflow was then removed.
+
+The throughput change preserves the **two-active-GPU ceiling**, at most **one new GPU submission per controller pass**, existing notebook registration and exact-hash validation gates, and private tweet storage. Independent scientific validation of vaccination stance is **not** established by completed inference. Kaggle GPU quota, hardware scheduling and report-access throttling may still prevent same-day final synthesis.
+
+For current state, use the [live workflow runs and aggregate-only controller logs](https://github.com/keplaxo/Qualitative-analysis-of-Tweets-on-Vaccination/actions/workflows/vax-full-corpus-inference.yml), not the dated table below.
+
 ## Verified status as of 10 November 2026
 
 | Component | Evidence-based status |
