@@ -1,0 +1,23 @@
+name: One-time vaccination controller relay preflight
+on:
+  push:
+    branches: [master]
+    paths:
+      - ".github/workflows/vax-dispatch-preflight.yml"
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  relay-preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Confirm automated handoff works via workflow_dispatch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api --method POST "repos/${{ github.repository }}/actions/workflows/vax-full-corpus-inference.yml/dispatches" -f ref=master
+          echo "VAX_RELAY_PREFLIGHT_DISPATCH_SUCCEEDED"
