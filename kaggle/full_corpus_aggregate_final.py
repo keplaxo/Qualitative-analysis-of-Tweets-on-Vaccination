@@ -147,3 +147,113 @@ print("FULL_CORPUS_RESEARCH_REPORT_COMPLETE",json.dumps({
     "english_unique":english_unique,
     "sentiment_64_shards":True,"stance_64_shards":True,
     "accuracy_not_measured":True}),flush=True)
+
+# Publication-supporting aggregate-only outputs. Original tweet text, IDs,
+# per-record model labels and private hash keys are never copied to these files.
+# Figures are secondary deliverables; missing plotting dependencies must not
+# invalidate an otherwise complete, integrity-checked corpus report.
+import csv
+
+def export_group_counts(path, groups, group_dimension, weighting):
+    columns=("dimension","group","weighting","axis","model_label","count",
+             "denominator","percentage","interpretation")
+    with path.open("w",encoding="utf-8",newline="") as handle:
+        writer=csv.writer(handle)
+        writer.writerow(columns)
+        for group, data in sorted(groups.items()):
+            for axis,denominator in (
+                ("multilingual_sentiment",int(data.get("rows",0))),
+                ("english_sentiment",int(data.get("english_eligible",0))),
+                ("deberta_stance",int(data.get("english_eligible",0)))
+            ):
+                for label,count in sorted(data.get(axis,{}).items()):
+                    writer.writerow((
+                        group_dimension,group,weighting,axis,label,int(count),
+                        denominator,round(100*int(count)/denominator,4)
+                        if denominator else "", "model_prediction_not_ground_truth"
+                    ))
+
+export_group_counts(OUT/"model_predicted_labels_by_year_unique.csv",
+                    unique,"year","unique_exact_texts")
+export_group_counts(OUT/"model_predicted_labels_by_year_events.csv",
+                    event_year,"year","original_source_events")
+export_group_counts(OUT/"model_predicted_labels_by_source_events.csv",
+                    event_source,"source","original_source_events")
+
+def plot_yearly_composition(groups,axis,denom,name,title):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    years=sorted((k for k in groups if str(k).isdigit()
+                  and 2006<=int(k)<=2019),key=int)
+    if not years:return False
+    categories=sorted({str(label) for y in years
+        for label in groups[y].get(axis,{})})
+    if not categories:return False
+    xs=list(range(len(years)))
+    fig,ax=plt.subplots(figsize=(12,6))
+    bottoms=[0.0]*len(years)
+    for label in categories:
+        percentages=[
+          100*groups[y].get(axis,{}).get(label,0)/
+          max(1,int(groups[y].get(denom,0))) for y in years
+        ]
+        ax.bar(xs,percentages,bottom=bottoms,label=label,width=0.78)
+        bottoms=[a+b for a,b in zip(bottoms,percentages)]
+    ax.set_xticks(xs,years,rotation=45,ha="right")
+    ax.set_ylim(0,100)
+    ax.set_ylabel("Share of eligible records (%)")
+    ax.set_title(title)
+    ax.legend(loc="upper center",bbox_to_anchor=(0.5,-0.17),ncol=3,
+              fontsize="small")
+    ax.grid(axis="y",alpha=0.2)
+    ax.set_axisbelow(True)
+    fig.tight_layout()
+    fig.savefig(OUT/name,dpi=180,bbox_inches="tight")
+    plt.close(fig)
+    return True
+
+figures={}
+for filename,groups,axis,denom,title in (
+    ("figure_sentiment_unique.png",unique,"multilingual_sentiment","rows",
+     "Model-predicted sentiment by year (distinct exact texts)"),
+    ("figure_sentiment_original_events.png",event_year,
+     "multilingual_sentiment","rows",
+     "Model-predicted sentiment by year (original source occurrences)"),
+    ("figure_exploratory_stance_unique.png",unique,
+     "deberta_stance","english_eligible",
+     "Exploratory model-predicted stance by year (English-screened unique texts)"),
+    ("figure_exploratory_stance_original_events.png",event_year,
+     "deberta_stance","english_eligible",
+     "Exploratory model-predicted stance by year (English-screened events)")
+):
+    try:
+        figures[filename]=plot_yearly_composition(groups,axis,denom,
+                                                  filename,title)
+    except Exception as exc:
+        # A descriptive CSV/JSON report remains usable even if optional
+        # plotting fails due to a missing image dependency at runtime.
+        figures[filename]=False
+        print("FULL_CORPUS_OPTIONAL_FIGURE_UNAVAILABLE",filename,
+              type(exc).__name__,flush=True)
+
+(OUT/"figure_captions.md").write_text(
+    "# Suggested figure captions\n\n"
+    "Figure 1. Yearly multilingual sentiment composition, distinct exact text.\n"
+    "Figure 2. Yearly multilingual sentiment composition, original source events.\n"
+    "Figure 3. Exploratory author vaccine stance, English-screened distinct text.\n"
+    "Figure 4. Exploratory author vaccine stance, English-screened original events.\n\n"
+    "All plotted percentages are model predictions within their stated "
+    "denominators, not validated public attitudes or hesitancy prevalence. "
+    "Only observed calendar years 2006-2019 are plotted; unknown/invalid "
+    "years remain in the machine-readable aggregate tables. Source-event "
+    "counts include repeat occurrences. The language screen is automated, "
+    "and independent stance accuracy remains unmeasured.\n",
+    encoding="utf-8"
+)
+print("FULL_CORPUS_FINAL_FIGURES",json.dumps({
+    "figures_available":sum(figures.values()),
+    "figure_count_requested":len(figures),
+    "aggregate_csv_tables":3,
+    "individual_data_exported":False
+}),flush=True)
