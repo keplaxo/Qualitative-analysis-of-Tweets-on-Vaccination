@@ -7,6 +7,12 @@ I returned to an archived collection of vaccination-related tweets to investigat
 
 This public repository documents the research questions, data processing, model comparisons, failed attempts, workflow repairs and current full-corpus analysis. It does **not** publish source tweets, identifiers or individual predictions, and it does **not** claim independent accuracy for vaccination stance.
 
+## Primary scientific report: revised version 2.0 (8 December 2026)
+
+The primary research document is now the [12-page scientific report, v2.0](https://drive.google.com/file/d/1GFkgaZhArgCoSFunN6-y7VUDFtutSt3g/view), with an [editable Word version](https://docs.google.com/document/d/1x7WWVIEycgy9tczznaD0OHIPGcScWfKu/edit) and [figures/reproducibility package](https://drive.google.com/file/d/1y9FbRN3FqUecoDNgL-4tExAJrf_aMYg-/view). It supersedes the editorial atlas as the **scientific** interpretation. The [scientific revision record](docs/SCIENTIFIC_REPORT_REVISION_V2_2026-12-08.md) documents methods, count denominators, model validity boundaries and pre-submission requirements.
+
+The CDC disease-context analysis is exploratory and unmatched; notably, measles cases versus model-predicted negative text share have annual-level Spearman rho approximately +0.63, but first-difference rho approximately +0.13. This is **not** evidence of outbreak-induced vaccine hesitancy. Full-corpus machine-learning classification was computationally complete, while independent accuracy/stance validation remains incomplete.
+
 ## Research publication edition and outbreak-context extension
 
 An illustrated, fully packaged **research atlas (v1.0, 8 December 2026)** now accompanies the completed computational study. It includes a 14-page research report, 2-page executive brief, updated manuscript (Word/PDF), conference presentation (editable PowerPoint and PDF), A0 poster, five social-media graphics, an original authorial blog essay, an interactive static dashboard and only approved aggregate CSVs. The publication edition is backed up to the [project Google Drive](https://drive.google.com/drive/folders/13xDSPFUmCtVFezCLhBBRE_7fULIIvX62); the [complete packaged ZIP](https://drive.google.com/file/d/1fyyf-0MyFctWj8Bzj3GWFpCxCe2-9Iyr/view) is the preferred distribution asset.
