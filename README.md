@@ -21,17 +21,21 @@ The full-corpus computational analysis is complete. The final controller and agg
 
 The [GitHub Pages research dashboard](https://keplaxo.github.io/Qualitative-analysis-of-Tweets-on-Vaccination/) was deployed successfully on **8 December 2026**, following automated validation of the approved public aggregates. The [successful deployment run](https://github.com/keplaxo/Qualitative-analysis-of-Tweets-on-Vaccination/actions/runs/48156418910) is recorded in GitHub Actions. The same HTML works offline when saved locally, and the [Pages publishing workflow](.github/workflows/vax-research-showcase-pages.yml) is retained for subsequent releases.
 
+## Original collection and archive lineage
+
+I originally collected vaccination-related Twitter posts as part of the [JOGL Qualitative Analysis of Tweets on Vaccination project](https://app.jogl.io/project/20) using **TWINT** keyword searches. The compiled `master.csv` is the primary historical archive; `vaccination2.csv` is a **derived subset**, not a second independently sampled corpus. The software and project context are also recorded by [Sorokovikova et al. (2024)](https://aclanthology.org/2024.politicalnlp-1.pdf#page=101) and [Masselot et al. (2022)](https://doi.org/10.2196/32125). Surviving original scripts document particular query terms and date windows, but not the entire collection history. See the [collection provenance and methodological reconstruction](docs/COLLECTION_PROVENANCE.md).
+
 ## Dataset and analytic units
 
 | Analytic denominator | Count |
 | --- | ---: |
-| Original nonblank source records | **2,285,081** |
+| Rows read across master and its subset export, not independent tweets | **2,285,081** |
 | Distinct exact text strings | **1,944,361** |
-| Additional occurrences of repeated strings | **340,720** |
+| Input rows above distinct-string count, including overlapping exports | **340,720** |
 | Distinct strings passing the automatic English screen | **1,616,714** |
 | Source years represented | **2006–2019** |
 
-The archive was reconstructed from two private source files. Exact-text SHA-256 grouping makes the inference unit reproducible while retaining the original occurrence counts for separately weighted descriptions. These are **neither counts of unique authors nor a probability sample of Twitter users**. Original collection criteria and their possible changes over time have not been fully reconstructed.
+The 2026 analysis processed two **overlapping exports of one original investigator-collected corpus**. SHA-256 exact-text grouping provides the primary unit for inference. The pooled occurrence-weighted results are a sensitivity description of those exports, **not independent tweet-frequency measurements**, because the smaller input is derived from the master. The original collection is not a probability sample of people or posts.
 
 ## Main descriptive findings
 
@@ -57,6 +61,7 @@ The final verification can be examined in [the successful controller run](https:
 
 | Document | Purpose |
 | --- | --- |
+| [Original Twitter collection and provenance](docs/COLLECTION_PROVENANCE.md) | JOGL, TWINT, original collection examples and overlapping exports |
 | [Methods and validation boundaries](docs/RESEARCH_METHODS.md) | Source definitions, model targets, processing logic and interpretation limits |
 | [Verified results](docs/FULL_CORPUS_RESULTS_2026-12-08.md) | Total counts, source distributions, labels and annual summaries |
 | [Disease-surveillance analysis](docs/OUTBREAK_CONTEXT_2026-12-08.md) | CDC case data, ecological comparisons and sensitivity specifications |

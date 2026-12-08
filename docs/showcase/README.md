@@ -1,5 +1,7 @@
 # Interactive research dashboard
 
+The original data were collected in the investigator's JOGL project using TWINT. The archive processed in 2026 comprises a compiled master export and its **derived subset**, not two independent datasets. The pooled 2,285,081 source rows include overlapping material and should not be described as independently scraped tweets. See [collection provenance](../COLLECTION_PROVENANCE.md).
+
 **A Decade of Vaccine Conversations | 2006–2019 historical archive | December 2026**
 
 The **[live GitHub Pages dashboard](https://keplaxo.github.io/Qualitative-analysis-of-Tweets-on-Vaccination/)** was deployed on **8 December 2026** after the source and aggregate-data checks passed ([deployment record](https://github.com/keplaxo/Qualitative-analysis-of-Tweets-on-Vaccination/actions/runs/48156418910)). This interactive page accompanies the [current illustrated research report](https://drive.google.com/file/d/1xLhtf2wQB544ILVrul-Iv1x4TLbdSekq/view). Its purpose is to make the descriptive distributions, annual denominators and disease-surveillance sensitivities inspectable. It does not constitute a survey of the general population, an outbreak surveillance system or an independently validated measure of vaccine attitudes.

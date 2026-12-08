@@ -8,9 +8,17 @@ Full-corpus inference and synthesis were completed by **8 December 2026**. The a
 
 Successful coverage of the dataset does not constitute independent classifier validity. The [published results](FULL_CORPUS_RESULTS_2026-12-08.md) and [dashboard](showcase/index.html) describe grouped predictions only, without source texts or private record-level outcomes.
 
+## Original data collection
+
+The data were originally collected by the investigator through the [JOGL vaccination discourse project](https://app.jogl.io/project/20), using **TWINT** for retrospective vaccination-related Twitter keyword searches. Surviving code from 2019 identifies example search terms and date windows; full query logs and coverage cannot be reconstructed. [Published JOGL project history](https://doi.org/10.2196/32125) and [independent description of TWINT collection](https://aclanthology.org/2024.politicalnlp-1.pdf#page=101) corroborate the provenance.
+
+The historical `master.csv` is the principal compiled archive, and `vaccination2.csv` is a **subset of that master**. The 2026 workflow read both as overlapping input exports: **2,195,108 master rows + 89,973 subset rows = 2,285,081 processing rows**, not the same number of independently retrieved tweets. Exact-text grouping yielded **1,944,361 distinct strings**. Pooled occurrence-weighted estimates are affected by the repeated subset and cannot be interpreted as independent tweet-frequency estimates.
+
+The observed posting years are 2006–2019, not a continuous acquisition period. Some original code indicates intended keyword and date filtering, while language and geographical completeness remain unverified. Detailed original-method sources and current limitations are set out in [the provenance record](COLLECTION_PROVENANCE.md).
+
 ## Source and research design
 
-The project is a retrospective computational analysis of vaccination-related tweets in a historical archive with observed years from **2006 to 2019**. The approved private Kaggle source is [keplaxo/twitter-vaccination-dataset](https://www.kaggle.com/datasets/keplaxo/twitter-vaccination-dataset), using master.csv and vaccination2.csv. Private indexing identified **2,285,081 source rows** and **1,944,361 distinct exact texts**. These records do not represent all Twitter/X users, all citizens, individual people, vaccine uptake or any other population frame.
+The project is a retrospective computational analysis of vaccination-related tweets in a historical archive with observed years from **2006 to 2019**. The historical exports are stored under [keplaxo/twitter-vaccination-dataset](https://www.kaggle.com/datasets/keplaxo/twitter-vaccination-dataset): compiled `master.csv` and its selected subset `vaccination2.csv`. Private indexing identified **2,285,081 source rows** and **1,944,361 distinct exact texts**. These records do not represent all Twitter/X users, all citizens, individual people, vaccine uptake or any other population frame.
 
 The original development experiments used a **100-record smoke test**, a **2,000-text fixed-hash-ranked year-covered benchmark**, a **20-record Qwen pilot**, and a **300-case deliberately uncertainty-enriched semantic comparison**. A separate 3,208-case enrichment pool existed, but it was purposively selected, and it is not interchangeable with a probability sample. The full-corpus pipeline instead indexes and analyzes every eligible distinct text from the two archived sources.
 

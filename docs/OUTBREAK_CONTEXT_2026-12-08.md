@@ -4,6 +4,10 @@
 **Status:** Exploratory secondary analysis of *completed*, privacy-preserving 2006–2019 aggregate research. Not evidence of outbreak effects or vaccine hesitancy.  
 **Date:** 8 December 2026.
 
+## Original Twitter collection and limitations
+
+This is one originally investigator-collected TWINT/JOGL corpus, processed from a master export and derivative subset. Its annual counts and pooled row weights cannot be assumed to reflect a stable sampling design or independent tweet frequencies. The CDC case comparison also lacks matched geography and disease-specific text attribution. See [collection provenance](COLLECTION_PROVENANCE.md).
+
 ## Motivation
 
 The archive's later years, especially 2019, contained more model-generated negative-sentiment labels. I examined whether annual model-label shares happened to move with two established vaccine-preventable disease surveillance series: U.S. **measles** and **pertussis**. The external data contain annual reported **cases**, not annual counts of outbreaks.

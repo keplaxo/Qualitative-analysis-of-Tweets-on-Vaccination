@@ -4,6 +4,10 @@
 **Verified aggregate extraction:** 8 December 2026  
 **Interpretation status:** Descriptive model predictions; no independent estimate of stance accuracy or population vaccine-hesitancy prevalence.
 
+## Interpretation of the original corpus and exported files
+
+The tweets originated in the investigator's [JOGL project](https://app.jogl.io/project/20) and were collected through TWINT keyword searches. The 2026 pipeline loaded the compiled master archive and a derivative subset, not two independent collections. Thus, **2,285,081** is the number of **pooled input rows across overlapping exports**, not independently collected tweets. **1,944,361** distinct exact text strings are the main computational analysis unit. Pooled occurrence-weighted percentages are retained as historical sensitivity results but should not be interpreted as independent post frequency or amplification; a master-only ID and overlap audit is required for that. [Original provenance](COLLECTION_PROVENANCE.md).
+
 ## Source archive and computational integrity
 
 The [final successful controller run](https://github.com/keplaxo/Qualitative-analysis-of-Tweets-on-Vaccination/actions/runs/48043788416) confirms `FULL_CORPUS_RESEARCH_FINISHED`. All **64 sentiment** and **64 exploratory stance** shards and the **16 private four-shard aggregation waves** have passed the pipeline's prescribed controller checks. A separate [aggregate-only export run](https://github.com/keplaxo/Qualitative-analysis-of-Tweets-on-Vaccination/actions/runs/48132971746) revalidated source totals, yearly/source denominators and per-model label coverage and retained a downloadable GitHub Actions artifact with the approved final JSON. The original tweets and per-record predictions were not exported.
@@ -74,7 +78,7 @@ The first three years contain only **1, 156 and 1,495** distinct texts, respecti
 
 ## Source distribution
 
-The `master` file accounts for **2,195,108 (96.1%)** original events and `vaccination2` for **89,973 (3.9%)**. Model-predicted negative sentiment was **35.4%** in `master` and **45.5%** in `vaccination2`. These differences are not adjusted for source selection or other confounding.
+The compiled `master.csv` contains **2,195,108** archived rows; its derivative `vaccination2.csv` subset contains **89,973** rows. Within the respective exports, negative sentiment predictions were **35.4%** and **45.5%**. **These are overlapping file representations of one project and must not be interpreted as a two-cohort comparison.**
 
 ## Next scientific phase
 

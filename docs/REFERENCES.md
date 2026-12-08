@@ -33,6 +33,13 @@
 
 These references document choices and execution, not a verified population-level vaccine-hesitancy estimate. Use each citation for the exact claim it supports. Do not publish underlying private tweet IDs, source content, record hashes or individual model responses.
 
+## Original collection and archive provenance
+
+- [Original JOGL Qualitative Analysis of Tweets on Vaccination project](https://app.jogl.io/project/20).
+- Masselot CM, et al. [Implementing the Co-Immune Open Innovation Program to Address Vaccination Hesitancy and Access to Vaccines](https://doi.org/10.2196/32125). *Journal of Participatory Medicine*. 2022. Describes the original project and early release.
+- Sorokovikova A, Becker M, Yamshchikov IP. [Echo-chambers and Idea Labs: Communication Styles on Twitter](https://aclanthology.org/2024.politicalnlp-1.pdf#page=101). *PoliticalNLP*. 2024:91–95. Describes the Kaggle corpus as TWINT-collected.
+- The original 2019 TWINT script and notebook, and contemporaneous project source correspondence, are retained privately and summarized in [collection provenance](COLLECTION_PROVENANCE.md).
+
 ## Final completion and external surveillance
 
 22. [Full-corpus completion controller, 26 November 2026](https://github.com/keplaxo/Qualitative-analysis-of-Tweets-on-Vaccination/actions/runs/45829141333). Full research synthesis recorded as finished.
