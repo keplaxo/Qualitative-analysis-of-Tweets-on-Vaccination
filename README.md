@@ -7,6 +7,12 @@ I returned to an archived collection of vaccination-related tweets to investigat
 
 This public repository documents the research questions, data processing, model comparisons, failed attempts, workflow repairs and current full-corpus analysis. It does **not** publish source tweets, identifiers or individual predictions, and it does **not** claim independent accuracy for vaccination stance.
 
+## Investigator visual report v4 — current release
+
+The principal public-facing publication is the **[26-page illustrated investigative report](https://drive.google.com/file/d/1xLhtf2wQB544ILVrul-Iv1x4TLbdSekq/view)**, with an [editable Word edition](https://docs.google.com/document/d/1Jif234Vi1mLDmhc2WeB85G50MQx3JKcq/edit) and a [complete aggregate-only reproducibility package](https://drive.google.com/file/d/10wrG1YV7D3jsu95aPiYGHn8eHVJHPPt_/view).
+
+The narrative follows the reconstruction of the historical archive, methods for sentiment and exploratory stance inference, annual results and an ecological comparison with U.S. measles and pertussis case surveillance. The publication retains 14 data and methods figures, its quantitative results, scientific references and clearly defined methodological limitations. Earlier editions remain part of the research's version history.
+
 ## Investigator visual edition v3.0 — first-person scientific narrative
 
 The newest public-facing publication is the [26-page illustrated research investigation](https://drive.google.com/file/d/1m5Wum25U3qO2xL6tZsBBVhDB6Fp3P6ve/view), accompanied by an [editable Word version](https://docs.google.com/document/d/1zOafCR8V6C3ZNYWiMzkv984h-GLRO3U3/edit) and [full reproducible release ZIP](https://drive.google.com/file/d/1SWzxtvsvaKNXGvg4zaTYXpdkvDF4keS9/view). The prose is an evidence-led first-person author account, with numbered scholarly references and critical discussion; visualizations remain integral rather than replacing analytical explanation. See the [v3 release and citation record](docs/INVESTIGATIVE_VISUAL_REPORT_V3_2026-12-08.md).
