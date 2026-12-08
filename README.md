@@ -8,11 +8,11 @@ This repository contains the study documentation, computational workflow and app
 
 ## Current release
 
-The full-corpus computational analysis is complete. The final controller and aggregate extraction checks succeeded on **8 December 2026**. The public-facing investigator's report is the **26-page illustrated Version 4**.
+The full-corpus computational analysis is complete. The final controller and aggregate extraction checks succeeded on **8 December 2026**. The public-facing investigator's report is the **28-page collection-corrected illustrated Version 4**.
 
 | Research output | Access |
 | --- | --- |
-| Illustrated investigation (PDF, 26 pages) | [Read the current report](https://drive.google.com/file/d/1xLhtf2wQB544ILVrul-Iv1x4TLbdSekq/view) |
+| Illustrated investigation (PDF, 28 pages) | [Read the current report](https://drive.google.com/file/d/1xLhtf2wQB544ILVrul-Iv1x4TLbdSekq/view) |
 | Editable research report (Word) | [Open editable version](https://docs.google.com/document/d/1Jif234Vi1mLDmhc2WeB85G50MQx3JKcq/edit) |
 | Full distribution and reproduction package | [Access package](https://drive.google.com/file/d/10wrG1YV7D3jsu95aPiYGHn8eHVJHPPt_/view) |
 | Interactive research dashboard | **[Open live GitHub Pages dashboard](https://keplaxo.github.io/Qualitative-analysis-of-Tweets-on-Vaccination/)** · [Source](docs/showcase/index.html) · [Dashboard guide](docs/showcase/README.md) |
