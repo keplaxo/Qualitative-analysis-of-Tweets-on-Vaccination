@@ -2,7 +2,7 @@
 
 **A Decade of Vaccine Conversations | 2006–2019 historical archive | December 2026**
 
-This interactive page accompanies the [current illustrated research report](https://drive.google.com/file/d/1xLhtf2wQB544ILVrul-Iv1x4TLbdSekq/view). Its purpose is to make the descriptive distributions, annual denominators and disease-surveillance sensitivities inspectable. It does not constitute a survey of the general population, an outbreak surveillance system or an independently validated measure of vaccine attitudes.
+The **[live GitHub Pages dashboard](https://keplaxo.github.io/Qualitative-analysis-of-Tweets-on-Vaccination/)** was deployed on **8 December 2026** after the source and aggregate-data checks passed ([deployment record](https://github.com/keplaxo/Qualitative-analysis-of-Tweets-on-Vaccination/actions/runs/48156418910)). This interactive page accompanies the [current illustrated research report](https://drive.google.com/file/d/1xLhtf2wQB544ILVrul-Iv1x4TLbdSekq/view). Its purpose is to make the descriptive distributions, annual denominators and disease-surveillance sensitivities inspectable. It does not constitute a survey of the general population, an outbreak surveillance system or an independently validated measure of vaccine attitudes.
 
 ## Open and explore
 
@@ -37,9 +37,9 @@ The validator uses the Python standard library. It checks that all 14 annual row
 
 ## GitHub Pages publication
 
-The dashboard source and public tables are committed to the repository. If the site is not yet visible, the repository owner must enable **Settings → Pages → Build and deployment → GitHub Actions**. The workflow [`vax-research-showcase-pages.yml`](../../.github/workflows/vax-research-showcase-pages.yml) runs validation on updates, checks for an enabled Pages site, and deploys only approved dashboard and grouped data when publication is available.
+The [live research dashboard](https://keplaxo.github.io/Qualitative-analysis-of-Tweets-on-Vaccination/) is hosted through GitHub Pages. The [publishing workflow](../../.github/workflows/vax-research-showcase-pages.yml) validates public annual data before staging the dashboard and approved CSVs, then deploys the restricted static site. The [8 December deployment](https://github.com/keplaxo/Qualitative-analysis-of-Tweets-on-Vaccination/actions/runs/48156418910) completed successfully.
 
-After enabling Pages, run **Actions → Publish Vaccination Research Showcase → Run workflow**. Verify the reported deployment URL before sharing it. Do not assume that a Pages URL is operational merely because this HTML exists in the repository.
+For later updates, commits to dashboard files or a manual workflow run trigger validation and deployment. If GitHub Pages settings change, the repository owner can restore **Settings → Pages → Build and deployment → GitHub Actions**. The dashboard is also usable as a local HTML file.
 
 ## Privacy and distribution
 

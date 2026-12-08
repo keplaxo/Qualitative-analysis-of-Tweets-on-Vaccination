@@ -68,3 +68,7 @@ An exploratory comparison with historical U.S. measles and pertussis reported ca
 The computational stage is complete. Independent historical stance validation, original collection provenance and publication governance remain outstanding.
 
 See [methods](RESEARCH_METHODS.md), [operations](PIPELINE_OPERATIONS.md) and [references](REFERENCES.md).
+
+## 8 December: public dashboard published
+
+After the final documentation and annual-grouped interface were reconciled, the [GitHub Pages dashboard](https://keplaxo.github.io/Qualitative-analysis-of-Tweets-on-Vaccination/) was deployed with [successful data checks and Pages publication](https://github.com/keplaxo/Qualitative-analysis-of-Tweets-on-Vaccination/actions/runs/48156418910). The public site exposes only the approved aggregate tables and an exploratory interface, not individual tweets or private model outputs.

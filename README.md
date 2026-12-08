@@ -15,11 +15,11 @@ The full-corpus computational analysis is complete. The final controller and agg
 | Illustrated investigation (PDF, 26 pages) | [Read the current report](https://drive.google.com/file/d/1xLhtf2wQB544ILVrul-Iv1x4TLbdSekq/view) |
 | Editable research report (Word) | [Open editable version](https://docs.google.com/document/d/1Jif234Vi1mLDmhc2WeB85G50MQx3JKcq/edit) |
 | Full distribution and reproduction package | [Access package](https://drive.google.com/file/d/10wrG1YV7D3jsu95aPiYGHn8eHVJHPPt_/view) |
-| Interactive research dashboard | [Open dashboard source](docs/showcase/index.html) · [Usage and deployment](docs/showcase/README.md) |
+| Interactive research dashboard | **[Open live GitHub Pages dashboard](https://keplaxo.github.io/Qualitative-analysis-of-Tweets-on-Vaccination/)** · [Source](docs/showcase/index.html) · [Dashboard guide](docs/showcase/README.md) |
 | Original approved grouped results | [Full-corpus results](docs/FULL_CORPUS_RESULTS_2026-12-08.md) |
 | Exploratory disease-surveillance comparison | [Outbreak-context analysis](docs/OUTBREAK_CONTEXT_2026-12-08.md) |
 
-The dashboard HTML can be opened locally, even when GitHub Pages is not enabled. A [Pages publishing workflow](.github/workflows/vax-research-showcase-pages.yml) is supplied; a live Pages URL should not be assumed until a deployment succeeds.
+The [GitHub Pages research dashboard](https://keplaxo.github.io/Qualitative-analysis-of-Tweets-on-Vaccination/) was deployed successfully on **8 December 2026**, following automated validation of the approved public aggregates. The [successful deployment run](https://github.com/keplaxo/Qualitative-analysis-of-Tweets-on-Vaccination/actions/runs/48156418910) is recorded in GitHub Actions. The same HTML works offline when saved locally, and the [Pages publishing workflow](.github/workflows/vax-research-showcase-pages.yml) is retained for subsequent releases.
 
 ## Dataset and analytic units
 
