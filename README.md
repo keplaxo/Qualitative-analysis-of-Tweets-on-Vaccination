@@ -1,11 +1,17 @@
 # Vaccination Tweet Sentiment & Stance Research
 
 **Research author:** Dr William Kane Olwit  
-**Documentation checkpoint:** 10 November 2026
+**Documentation checkpoint:** 8 December 2026
 
 I returned to an archived collection of vaccination-related tweets to investigate something that a simple positive/negative sentiment score could not capture: what, if anything, did the author actually say about vaccination? Negative language about an infection, opposition to a vaccine mandate, and an expressed decision not to be vaccinated are different things. This project develops a reproducible model-assisted pipeline that treats those distinctions seriously.
 
 This public repository documents the research questions, data processing, model comparisons, failed attempts, workflow repairs and current full-corpus analysis. It does **not** publish source tweets, identifiers or individual predictions, and it does **not** claim independent accuracy for vaccination stance.
+
+## Final results verified: 8 December 2026
+
+The computational analysis is now **complete**: 64/64 sentiment shards, 64/64 exploratory stance shards, all 16 CPU aggregation waves, and private final research synthesis. The [final controller run](https://github.com/keplaxo/Qualitative-analysis-of-Tweets-on-Vaccination/actions/runs/48043788416) confirmed `FULL_CORPUS_RESEARCH_FINISHED`. A [separate 8 December approved aggregate extraction](https://github.com/keplaxo/Qualitative-analysis-of-Tweets-on-Vaccination/actions/runs/48132971746) retrieved and reconciled the final grouped counts without exposing tweet-level data.
+
+The source archive contains **2,285,081 original records** and **1,944,361 distinct exact texts**. Across the distinct texts, multilingual model-predicted sentiment was **53.1% neutral, 36.5% negative and 10.4% positive**. The exploratory author-stance categories are model predictions and **not independently validated measurements of vaccine hesitancy**. The [final results and research interpretation](docs/FULL_CORPUS_RESULTS_2026-12-08.md) document the denominators, class counts, annual trends and limitations. Previous checkpoints below are intentionally retained as historical research records.
 
 ## 26 November 2026: accelerated completion attempt
 
