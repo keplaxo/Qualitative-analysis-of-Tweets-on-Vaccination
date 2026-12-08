@@ -7,6 +7,12 @@ I returned to an archived collection of vaccination-related tweets to investigat
 
 This public repository documents the research questions, data processing, model comparisons, failed attempts, workflow repairs and current full-corpus analysis. It does **not** publish source tweets, identifiers or individual predictions, and it does **not** claim independent accuracy for vaccination stance.
 
+## Investigator visual edition v3.0 — first-person scientific narrative
+
+The newest public-facing publication is the [26-page illustrated research investigation](https://drive.google.com/file/d/1m5Wum25U3qO2xL6tZsBBVhDB6Fp3P6ve/view), accompanied by an [editable Word version](https://docs.google.com/document/d/1zOafCR8V6C3ZNYWiMzkv984h-GLRO3U3/edit) and [full reproducible release ZIP](https://drive.google.com/file/d/1SWzxtvsvaKNXGvg4zaTYXpdkvDF4keS9/view). The prose is an evidence-led first-person author account, with numbered scholarly references and critical discussion; visualizations remain integral rather than replacing analytical explanation. See the [v3 release and citation record](docs/INVESTIGATIVE_VISUAL_REPORT_V3_2026-12-08.md).
+
+The v2 manuscript-style report and original v1 illustrated atlas remain available as earlier formats. Neither the current report nor its historical disease context establishes validated population vaccine attitudes, or a causal link between outbreaks and sentiment.
+
 ## Primary scientific report: revised version 2.0 (8 December 2026)
 
 The primary research document is now the [12-page scientific report, v2.0](https://drive.google.com/file/d/1GFkgaZhArgCoSFunN6-y7VUDFtutSt3g/view), with an [editable Word version](https://docs.google.com/document/d/1x7WWVIEycgy9tczznaD0OHIPGcScWfKu/edit) and [figures/reproducibility package](https://drive.google.com/file/d/1y9FbRN3FqUecoDNgL-4tExAJrf_aMYg-/view). It supersedes the editorial atlas as the **scientific** interpretation. The [scientific revision record](docs/SCIENTIFIC_REPORT_REVISION_V2_2026-12-08.md) documents methods, count denominators, model validity boundaries and pre-submission requirements.
