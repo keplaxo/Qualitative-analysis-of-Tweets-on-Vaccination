@@ -1,0 +1,50 @@
+name: Publish Vaccination Research Showcase (Static Pages)
+on:
+  push:
+    branches: [master]
+    paths:
+      - "docs/showcase/**"
+      - "docs/data/**"
+      - ".github/workflows/vax-research-showcase-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: vax-showcase-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Stage only the approved showcase and data
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p _site/showcase _site/data
+          cp docs/showcase/index.html _site/showcase/index.html
+          cp docs/data/annual_joint_context_2006_2019.csv _site/data/
+          cp docs/data/exploratory_correlation_sensitivity.csv _site/data/
+          cp docs/data/cdc_us_reported_cases_2006_2019.csv _site/data/
+          cat > _site/index.html <<'EOF'
+          <!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=showcase/"><title>Vaccination Research Atlas</title><a href="showcase/">Open the research atlas</a></html>
+          EOF
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy public research atlas
+        id: deployment
+        uses: actions/deploy-pages@v4
