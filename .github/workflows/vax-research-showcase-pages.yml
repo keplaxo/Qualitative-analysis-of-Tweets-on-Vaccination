@@ -1,11 +1,8 @@
 name: Publish Vaccination Research Showcase (Static Pages)
+# This repository's Pages service must first be enabled by a repository
+# administrator: Settings > Pages > Build and deployment > GitHub Actions.
+# Automatic first-use creation by GITHUB_TOKEN failed on 8 December 2026.
 on:
-  push:
-    branches: [master]
-    paths:
-      - "docs/showcase/**"
-      - "docs/data/**"
-      - ".github/workflows/vax-research-showcase-pages.yml"
   workflow_dispatch:
 
 permissions:
@@ -27,8 +24,6 @@ jobs:
       - uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - name: Stage only the approved showcase and data
         shell: bash
         run: |
