@@ -39,7 +39,6 @@ Peer-reviewed/contextual evidence and primary methodological references have bee
 
 Model cards for Twitter-RoBERTa and DeBERTa zero-shot are included in the PDF bibliography as technical, not peer-reviewed, supporting sources.
 
-**Consensus limitation:** The Consensus literature tool had exhausted the available research allowance. Bibliographic details were instead checked against journal publishers, PubMed, ACL Anthology, WHO and CDC. A Consensus-derived research synthesis is **not** claimed.
 
 ## Versioning note
 

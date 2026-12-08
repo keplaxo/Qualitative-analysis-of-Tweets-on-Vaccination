@@ -1,7 +1,7 @@
 # Project history: the vaccination tweet research, in sequence
 
 **Author:** Dr William Kane Olwit  
-**Evidence review:** 5 November 2026
+**Evidence review:** 8 December 2026; previous dated checkpoints retained as history
 
 This is my dated account of the research decisions, implementation stages, unsuccessful attempts and verified findings. Historical checkpoints remain historical; they should not be confused with the current state of private Kaggle notebooks.
 
@@ -55,8 +55,16 @@ The controller's hourly, single-in-flight design had been conservative but was n
 
 The [first successful accelerated run at 06:53 UTC](https://github.com/keplaxo/Qualitative-analysis-of-Tweets-on-Vaccination/actions/runs/42771438209) independently confirmed **64/64 sentiment shards and 1/64 stance shards** and submitted stance 01. The [06:56 UTC follow-up run](https://github.com/keplaxo/Qualitative-analysis-of-Tweets-on-Vaccination/actions/runs/42771840544) observed stance 01 RUNNING and submitted stance 02 without disturbing the verified prefix of one. The two-GPU submission capability is deployed, but simultaneous completed inference, speedup and sustainability within Kaggle limits are not yet established. Green orchestration continues to be distinct from completed and validated notebook output.
 
-## Next decision
+## 26 November: completion of full-corpus computational research
 
-Finish and validate the remaining 63 exploratory stance shards while starting eligible four-shard CPU waves ahead of the final stance partition. Complete all 16 verified aggregate waves and final synthesis. Retain both exact-text and original-event-weighted denominators. Most importantly, secure an untouched, text-accessible, task-matched reference before presenting model-predicted vaccine stance as a validated measure of public attitudes. The technical program is progressing; the scientific validation question remains open.
+The accelerated controller finished the remaining stance inference and aggregation work. The [26 November run](https://github.com/keplaxo/Qualitative-analysis-of-Tweets-on-Vaccination/actions/runs/45829141333) recorded the final research-completion marker. The earlier checkpoints in this document describe the difficulties encountered before completion.
+
+## 8 December: verification, scientific interpretation and dissemination
+
+The [final controller](https://github.com/keplaxo/Qualitative-analysis-of-Tweets-on-Vaccination/actions/runs/48043788416) again confirmed completion. A distinct [aggregate-only extraction](https://github.com/keplaxo/Qualitative-analysis-of-Tweets-on-Vaccination/actions/runs/48132971746) checked the 2,285,081 source records, 1,944,361 distinct exact strings, 64 sentiment and 64 stance partitions and 16 aggregate waves. The resulting grouped data support descriptive report tables and an [interactive dashboard](showcase/index.html).
+
+An exploratory comparison with historical U.S. measles and pertussis reported cases was subsequently added, with geographic and disease-topic mismatches explicitly retained as limitations. The 2009–2019 annual-level measles versus negative-label Spearman coefficient was +0.63; its first-difference counterpart was approximately +0.13. Neither demonstrates that outbreaks altered vaccine attitudes. The [Version 4 illustrated investigation](https://drive.google.com/file/d/1xLhtf2wQB544ILVrul-Iv1x4TLbdSekq/view) documents the results and uncertainty.
+
+The computational stage is complete. Independent historical stance validation, original collection provenance and publication governance remain outstanding.
 
 See [methods](RESEARCH_METHODS.md), [operations](PIPELINE_OPERATIONS.md) and [references](REFERENCES.md).

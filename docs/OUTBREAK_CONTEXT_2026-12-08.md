@@ -6,7 +6,7 @@
 
 ## Motivation
 
-The archive's later years, especially 2019, contained more model-generated negative-sentiment labels. We evaluated whether annual model-label shares happened to move with two established vaccine-preventable disease surveillance series: U.S. **measles** and **pertussis**. The external data contain annual reported **cases**, not annual counts of outbreaks.
+The archive's later years, especially 2019, contained more model-generated negative-sentiment labels. I examined whether annual model-label shares happened to move with two established vaccine-preventable disease surveillance series: U.S. **measles** and **pertussis**. The external data contain annual reported **cases**, not annual counts of outbreaks.
 
 ### Surveillance provenance
 
@@ -15,9 +15,9 @@ The archive's later years, especially 2019, contained more model-generated negat
 - Validated privacy-preserving full-corpus pipeline: https://github.com/keplaxo/Qualitative-analysis-of-Tweets-on-Vaccination/actions/runs/48043788416 .
 - Approved aggregate extraction: https://github.com/keplaxo/Qualitative-analysis-of-Tweets-on-Vaccination/actions/runs/48132971746 .
 
-## Prespecified descriptive frame
+## Exploratory comparison window
 
-The primary matched calendar window was **2009–2019 (11 annual pairs)**. For 2006, 2007 and 2008 the archive contains only 1, 156 and 1,495 distinct text records, respectively, so these years were excluded from the primary trend comparison. Annual negative sentiment was the proportion of **all distinct exact texts** assigned 'negative' by the multilingual model. Exploratory vaccine opposition is a separate zero-shot prediction among automatically English-screened distinct texts.
+The main exploratory calendar window was **2009–2019 (11 annual pairs)**. For 2006, 2007 and 2008 the archive contains only 1, 156 and 1,495 distinct text records, respectively, so these years were excluded from the primary trend comparison. Annual negative sentiment was the proportion of **all distinct exact texts** assigned 'negative' by the multilingual model. Exploratory vaccine opposition is a separate zero-shot prediction among automatically English-screened distinct texts.
 
 Spearman rank correlations describe co-movement of **two annual aggregates**. Their conventional nominal p-values must not be used to infer that the diseases influenced social-media behavior. Sensitivity specifications include the removal of 2019, the interval 2013–2019, source-event weighting of negative sentiment and a first-difference comparison.
 
@@ -46,3 +46,11 @@ The appropriate next phase is to use *private* tweet-level source data to derive
 ## Distribution package
 
 A v1.0 editorial research atlas, two-page brief, manuscript with outbreak subsection, poster, conference slides, interactive offline dashboard and source-attributed aggregate CSVs have been created. The dashboard uses only approved aggregate data and never requests raw tweet text. Public online hosting is a separate deployment decision; local interactive HTML and the reproducibility scripts are included in the distributable package.
+
+## First-annual-change sensitivity
+
+For the 2009–2019 annual levels, U.S. measles case counts and the share of distinct texts assigned negative sentiment had unadjusted Spearman **ρ = +0.627** (11 annual pairs). Comparing **first annual changes**, specifically changes in log reported cases and changes in model-output percentage points, gave **ρ = +0.127** (10 changes). Pertussis had **ρ = −0.091** for the corresponding annual levels.
+
+The sharp reduction for measles raises concern about shared temporal patterns and influential years. First differencing does not solve the more fundamental geographic, disease-topic or classification-validity mismatches. These are ecological descriptive correlations, not outbreak-related causal effects.
+
+The annual join, external case counts and sensitivity values are available in [the public data folder](data/) and can be explored in [the dashboard](showcase/index.html).

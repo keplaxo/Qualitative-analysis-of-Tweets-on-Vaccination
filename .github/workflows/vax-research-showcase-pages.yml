@@ -1,8 +1,13 @@
-name: Publish Vaccination Research Showcase (Static Pages)
-# This repository's Pages service must first be enabled by a repository
-# administrator: Settings > Pages > Build and deployment > GitHub Actions.
-# Automatic first-use creation by GITHUB_TOKEN failed on 8 December 2026.
+name: Publish Vaccination Research Showcase
+
 on:
+  push:
+    branches: [master]
+    paths:
+      - "docs/showcase/**"
+      - "docs/data/**"
+      - "scripts/validate_showcase.py"
+      - ".github/workflows/vax-research-showcase-pages.yml"
   workflow_dispatch:
 
 permissions:
@@ -15,16 +20,48 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify approved annual dashboard data and links
+        run: python3 scripts/validate_showcase.py
+
+  pages-status:
+    runs-on: ubuntu-latest
+    needs: validate
+    outputs:
+      enabled: ${{ steps.check.outputs.enabled }}
+    steps:
+      - name: Check whether GitHub Pages is enabled
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          status=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/pages")
+          if [ "${status}" = "200" ]; then
+            echo "enabled=true" >> "${GITHUB_OUTPUT}"
+          else
+            echo "enabled=false" >> "${GITHUB_OUTPUT}"
+            echo "GitHub Pages is not accessible (HTTP ${status}). Enable it in Settings > Pages, select GitHub Actions, and rerun this workflow. Validation has passed."
+          fi
+
   deploy:
+    needs: [validate, pages-status]
+    if: needs.pages-status.outputs.enabled == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-      - name: Stage only the approved showcase and data
+      - uses: actions/configure-pages@v5
+      - name: Stage approved static site and aggregate-only CSVs
         shell: bash
         run: |
           set -euo pipefail
@@ -33,13 +70,12 @@ jobs:
           cp docs/data/annual_joint_context_2006_2019.csv _site/data/
           cp docs/data/exploratory_correlation_sensitivity.csv _site/data/
           cp docs/data/cdc_us_reported_cases_2006_2019.csv _site/data/
-          cat > _site/index.html <<'EOF'
-          <!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=showcase/"><title>Vaccination Research Atlas</title><a href="showcase/">Open the research atlas</a></html>
-          EOF
+          cat > _site/index.html <<'HTML'
+          <!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=showcase/"><title>A Decade of Vaccine Conversations</title><a href="showcase/">Open the research dashboard</a></html>
+          HTML
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
-      - name: Deploy public research atlas
-        id: deployment
+      - id: deployment
         uses: actions/deploy-pages@v4

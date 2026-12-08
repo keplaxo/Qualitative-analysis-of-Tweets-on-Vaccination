@@ -1,6 +1,12 @@
 # Research methods, targets and validation boundaries
 
-**Updated 5 November 2026.** This describes exploratory model-assisted research, not an independently validated vaccine-hesitancy measurement instrument.
+**Methods originally recorded 5 November 2026; final computational verification 8 December 2026.** This describes exploratory model-assisted research, not an independently validated vaccine-hesitancy measurement instrument.
+
+## Final computational verification
+
+Full-corpus inference and synthesis were completed by **8 December 2026**. The approved results contain **2,285,081 source records**, **1,944,361 distinct exact texts** and **1,616,714 English-screened distinct texts**. The controller reconciled **64/64 multilingual sentiment partitions**, **64/64 exploratory stance partitions** and **16/16 aggregate waves**. The [final controller](https://github.com/keplaxo/Qualitative-analysis-of-Tweets-on-Vaccination/actions/runs/48043788416) and [aggregate-only export](https://github.com/keplaxo/Qualitative-analysis-of-Tweets-on-Vaccination/actions/runs/48132971746) document completion.
+
+Successful coverage of the dataset does not constitute independent classifier validity. The [published results](FULL_CORPUS_RESULTS_2026-12-08.md) and [dashboard](showcase/index.html) describe grouped predictions only, without source texts or private record-level outcomes.
 
 ## Source and research design
 
@@ -51,6 +57,6 @@ The independent [VaxxHesitancy V2](https://zenodo.org/records/7601328) annotatio
 
 An acceptable validation study requires an **untouched, lawfully usable, text-bearing and independently labeled reference** for the same target. Freeze the exact prompt, candidate labels and thresholds before evaluation; report source provenance, class-wise precision/recall, macro-F1, abstention and invalid-output rates, and errors by year and language. A test of personal intention cannot be silently described as stance validation, and a COVID-era sample cannot establish generalization to a 2006–2019 historical corpus without examining domain shift.
 
-The final planned descriptive analysis distinguishes **unique-text** from **original-event-weighted** denominators, missingness, year and source coverage, model coverage and uncertainty. Model-predicted stance counts remain *exploratory predictions*, not population vaccine hesitancy rates or causal/clinical findings.
+The completed descriptive analysis distinguishes **unique-text** from **original-event-weighted** denominators, missingness, year and source coverage, model coverage and uncertainty. Model-predicted stance counts remain *exploratory predictions*, not population vaccine hesitancy rates or causal/clinical findings.
 
 See the [project history](PROJECT_HISTORY.md), [operational runbook](PIPELINE_OPERATIONS.md) and [reference register](REFERENCES.md).

@@ -1,5 +1,8 @@
 # Pipeline operations and recovery record
 
+**Final computational status (8 December 2026): complete.** The controller confirmed 64/64 sentiment partitions, 64/64 exploratory stance partitions, 16/16 aggregation waves and the final synthesis. Dated recovery material below records how the system reached completion; it is not a description of remaining inference work. [Controller evidence](https://github.com/keplaxo/Qualitative-analysis-of-Tweets-on-Vaccination/actions/runs/48043788416).
+
+
 **Audit date:** 10 November 2026. This document describes actual GitHub/Kaggle controller behavior, not an assurance that every scheduled GPU job finished.
 
 ## Repository and execution architecture
@@ -60,8 +63,10 @@ The CPU reporting scheduler can now start a four-shard wave once its four stance
 
 Inspect the latest [full-corpus Action](https://github.com/keplaxo/Qualitative-analysis-of-Tweets-on-Vaccination/actions/workflows/vax-full-corpus-inference.yml) and its controller markers FULL_CORPUS_CHECKPOINT, FULL_CORPUS_PROGRESS, FULL_CORPUS_WAIT_SHARD, FULL_CORPUS_GPU_SUBMITTED and FULL_CORPUS_CONTROLLER_BLOCKED. Check the private Kaggle notebook state and approved JSON report. Confirm manifest identity, exact SHA-256 counts and per-model coverage before advancing. Retry a transient *metadata read* within limits; never confuse that with retrying inference. Do not overwrite a registered private kernel or restart a canceled/failed notebook without a separate authorized recovery decision. Keep private stdout, source texts, row hashes and per-record outputs out of public logs.
 
-## Immediate next gate
+## Final checkpoint and reproducibility
 
-Verify private completion of **stance shard 01** and continue the 63 outstanding exploratory stance shards under quota gates. Run each four-shard CPU wave as soon as its inputs pass the existing validation gates, then complete all 16 waves and final synthesis. Independently address task-matched stance validation before publishing stance prevalence or health-behavior claims. The project is operationally advancing but not scientifically complete.
+The [8 December 2026 successful controller](https://github.com/keplaxo/Qualitative-analysis-of-Tweets-on-Vaccination/actions/runs/48043788416) recorded `FULL_CORPUS_RESEARCH_FINISHED`. A separate [approved aggregate export](https://github.com/keplaxo/Qualitative-analysis-of-Tweets-on-Vaccination/actions/runs/48132971746) reconciled original and distinct-text denominators without publishing individual tweets or predictions. No remaining full-corpus inference work is required for the current descriptive report.
+
+Future scientific work concerns source provenance, ethics and permissions, historical model validation and suitably matched disease-specific analyses. A [data-validated interactive dashboard](showcase/index.html) is available as an approved aggregate-only presentation.
 
 See [methods](RESEARCH_METHODS.md), [history](PROJECT_HISTORY.md) and [references](REFERENCES.md).

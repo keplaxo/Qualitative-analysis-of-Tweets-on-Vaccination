@@ -81,3 +81,9 @@ The `master` file accounts for **2,195,108 (96.1%)** original events and `vaccin
 The full-corpus descriptive computational analysis is complete. For a submission making validated author-stance claims, the next separate phase requires an untouched, historically appropriate, independently annotated reference with readable texts, frozen task definitions and per-class precision, recall, macro-F1, abstention and invalid-output reporting. Current conclusions must remain about **model-generated labels in the supplied archive**, not the prevalence or causes of vaccine refusal.
 
 Related documentation: [methods](RESEARCH_METHODS.md), [operations](PIPELINE_OPERATIONS.md), [project history](PROJECT_HISTORY.md), [references](REFERENCES.md). The [8 December export run](https://github.com/keplaxo/Qualitative-analysis-of-Tweets-on-Vaccination/actions/runs/48132971746) contains the approved aggregate JSON as an artifact.
+
+## Current interpretation and public interface
+
+The [current illustrated investigator's report](https://drive.google.com/file/d/1xLhtf2wQB544ILVrul-Iv1x4TLbdSekq/view) and [interactive dashboard](showcase/index.html) use these verified grouped results. The dashboard permits independent inspection of annual denominators and an exploratory U.S. measles/pertussis comparison; the [disease-context methods](OUTBREAK_CONTEXT_2026-12-08.md) document the first-annual-change sensitivity.
+
+The analysis remains descriptive. Neither a validated prevalence of vaccine hesitancy nor a causal relationship with outbreaks has been established.

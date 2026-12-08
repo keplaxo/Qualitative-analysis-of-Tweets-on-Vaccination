@@ -1,6 +1,6 @@
 # Sources and references
 
-**Updated:** 5 November 2026. Sources are separated into external scholarly/model materials and actual project execution evidence. A model's published benchmark, a green Actions run and an independently validated result are three different kinds of evidence.
+**Original reference record 5 November 2026; final verification and surveillance sources added 8 December 2026.** Sources are separated into external scholarly/model materials and actual project execution evidence. A model's published benchmark, a green Actions run and an independently validated result are three different kinds of evidence.
 
 ## Scientific and model references
 
@@ -32,3 +32,15 @@
 21. [10 Nov bounded concurrency live check](https://github.com/keplaxo/Qualitative-analysis-of-Tweets-on-Vaccination/actions/runs/42771840544): stance 01 RUNNING, stance 02 submitted with one verified stance shard.
 
 These references document choices and execution, not a verified population-level vaccine-hesitancy estimate. Use each citation for the exact claim it supports. Do not publish underlying private tweet IDs, source content, record hashes or individual model responses.
+
+## Final completion and external surveillance
+
+22. [Full-corpus completion controller, 26 November 2026](https://github.com/keplaxo/Qualitative-analysis-of-Tweets-on-Vaccination/actions/runs/45829141333). Full research synthesis recorded as finished.
+23. [Final controller verification, 8 December 2026](https://github.com/keplaxo/Qualitative-analysis-of-Tweets-on-Vaccination/actions/runs/48043788416). The 64/64 sentiment and 64/64 stance shards, 16/16 aggregation waves, and final checkpoint.
+24. [Aggregate-only extraction, 8 December 2026](https://github.com/keplaxo/Qualitative-analysis-of-Tweets-on-Vaccination/actions/runs/48132971746). Independent source-count and class-denominator checks.
+25. Centers for Disease Control and Prevention. [Measles cases and outbreaks](https://www.cdc.gov/measles/data-research/). U.S. reported cases; **not** counts of outbreak episodes.
+26. Centers for Disease Control and Prevention. [Pertussis surveillance and trends](https://www.cdc.gov/pertussis/php/surveillance/). Historical U.S. reported cases.
+27. Piedrahita-Valdés H, et al. [Vaccine hesitancy on social media: sentiment analysis from June 2011 to April 2019](https://doi.org/10.3390/vaccines9010028). *Vaccines*. 2021;9(1):28.
+28. von Elm E, et al. [The STROBE statement](https://doi.org/10.1136/bmj.39335.541782.AD). *BMJ*. 2007;335:806–808.
+
+The [scientific results](FULL_CORPUS_RESULTS_2026-12-08.md), [outbreak context](OUTBREAK_CONTEXT_2026-12-08.md), and [interactive dashboard](showcase/index.html) use these sources with their respective limitations.
