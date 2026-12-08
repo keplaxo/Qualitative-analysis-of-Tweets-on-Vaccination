@@ -42,11 +42,12 @@ def check() -> None:
     with SENSITIVITY.open(encoding='utf-8-sig', newline='') as f:
         sensitivity_rows = list(csv.DictReader(f))
     assert len(sensitivity_rows) >= 12
-    for label in ('#question', '#findings', '#time', '#outbreaks', '#methods', '#resources',
+    for label in ('#question', '#collection', '#findings', '#time', '#outbreaks', '#methods', '#resources',
                   '../data/annual_joint_context_2006_2019.csv',
                   '../data/exploratory_correlation_sensitivity.csv',
                   '../data/cdc_us_reported_cases_2006_2019.csv',
-                  'A Decade of Vaccine Conversations', 'first annual changes'):
+                  'A Decade of Vaccine Conversations', 'first annual changes',
+                   'TWINT', 'JOGL', 'COLLECTION_PROVENANCE.md'):
         assert label in page, f'Missing disclosure/section/source: {label}'
     for sensitive in ('raw_tweet_text', 'tweet_user_id',
                       'KAGGLE_API_TOKEN', 'KAGGLE_KEY'):
