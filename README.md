@@ -8,11 +8,11 @@ This repository contains the study documentation, computational workflow and app
 
 ## Current release
 
-The full-corpus computational analysis is complete. The final controller and aggregate extraction checks succeeded on **8 December 2026**. The public-facing investigator's report is the **28-page collection-corrected illustrated Version 4**.
+The full-corpus computational analysis is complete. The final controller and aggregate extraction checks succeeded on **8 December 2026**. The public-facing investigator's report is the **27-page illustrated Version 4**.
 
 | Research output | Access |
 | --- | --- |
-| Illustrated investigation (PDF, 28 pages) | [Read the current report](https://drive.google.com/file/d/1xLhtf2wQB544ILVrul-Iv1x4TLbdSekq/view) |
+| Illustrated investigation (PDF, 27 pages) | [Read the current report](https://drive.google.com/file/d/1xLhtf2wQB544ILVrul-Iv1x4TLbdSekq/view) |
 | Editable research report (Word) | [Open editable version](https://docs.google.com/document/d/1Jif234Vi1mLDmhc2WeB85G50MQx3JKcq/edit) |
 | Full distribution and reproduction package | [Access package](https://drive.google.com/file/d/10wrG1YV7D3jsu95aPiYGHn8eHVJHPPt_/view) |
 | Interactive research dashboard | **[Open live GitHub Pages dashboard](https://keplaxo.github.io/Qualitative-analysis-of-Tweets-on-Vaccination/)** · [Source](docs/showcase/index.html) · [Dashboard guide](docs/showcase/README.md) |
@@ -23,7 +23,13 @@ The [GitHub Pages research dashboard](https://keplaxo.github.io/Qualitative-anal
 
 ## Original collection and archive lineage
 
-I originally collected vaccination-related Twitter posts as part of the [JOGL Qualitative Analysis of Tweets on Vaccination project](https://app.jogl.io/project/20) using **TWINT** keyword searches. The compiled `master.csv` is the primary historical archive; `vaccination2.csv` is a **derived subset**, not a second independently sampled corpus. The software and project context are also recorded by [Sorokovikova et al. (2024)](https://aclanthology.org/2024.politicalnlp-1.pdf#page=101) and [Masselot et al. (2022)](https://doi.org/10.2196/32125). Surviving original scripts document particular query terms and date windows, but not the entire collection history. See the [collection provenance and methodological reconstruction](docs/COLLECTION_PROVENANCE.md).
+The original Twitter archive was assembled as part of my earlier research on vaccination discourse through the JOGL collaborative research project. Using TWINT, I collected vaccination-related posts through a series of keyword-based searches and subsequently consolidated the material into a master dataset. A smaller export was drawn from this same collection. When I returned to the archive for the present analysis, it was therefore necessary to distinguish the original collection from the files in which it had been preserved.
+
+The processing pipeline included 2,285,081 records, comprising 2,195,108 rows from the master file and a further 89,973 from the subset file. Because the latter was a subset of the master, these figures did not represent an equivalent number of independently collected tweets. After identifying identical text strings using SHA-256 hashing, 1,944,361 distinct texts remained.
+
+I based the primary analysis on these distinct texts to avoid giving additional weight to material that appeared more than once in the processing files. Of these, 1,616,714 were identified as English by the automated language-screening procedure and were eligible for the English-language models. I retained the original row-weighted results for comparison with the initial processing outputs, but they cannot reliably describe the frequency with which individual tweets were posted, encountered or amplified.
+
+The original collection method, surviving TWINT search configurations and source evidence are described in [the source provenance record](docs/COLLECTION_PROVENANCE.md). The original JOGL project is documented in [Masselot et al. (2022)](https://doi.org/10.2196/32125), and the use of TWINT in the historical Kaggle archive is described by [Sorokovikova et al. (2024)](https://aclanthology.org/2024.politicalnlp-1.pdf#page=101).
 
 ## Dataset and analytic units
 
@@ -35,7 +41,7 @@ I originally collected vaccination-related Twitter posts as part of the [JOGL Qu
 | Distinct strings passing the automatic English screen | **1,616,714** |
 | Source years represented | **2006–2019** |
 
-The 2026 analysis processed two **overlapping exports of one original investigator-collected corpus**. SHA-256 exact-text grouping provides the primary unit for inference. The pooled occurrence-weighted results are a sensitivity description of those exports, **not independent tweet-frequency measurements**, because the smaller input is derived from the master. The original collection is not a probability sample of people or posts.
+The distinct-text counts do not identify distinct people or provide a probability sample of Twitter users.
 
 ## Main descriptive findings
 

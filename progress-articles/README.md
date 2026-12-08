@@ -1,6 +1,6 @@
 # Vaccination research journal — blog articles
 
-These are first-person, publication-ready draft articles about the vaccination sentiment project. I have written them to be readable by clinical researchers, data scientists and curious non-specialists while keeping every outcome and limitation visible. Each article is independently readable, with direct research-note links for factual claims.
+The articles record how the vaccination Twitter corpus was collected, re-examined and processed, including experiments that failed, changes in model definitions and the decisions needed to complete the analysis. Each dated account links to the underlying research evidence where available.
 
 The article dates refer to **when the episode took place**, not a claim that the article was publicly published on that date. A final authorial and factual review is appropriate before publishing.
 
@@ -12,10 +12,8 @@ The article dates refer to **when the episode took place**, not a claim that the
 6. [A green check is not the finish line](2026-11-05-a-green-check-is-not-finished.md) — late-October recovery and early-November throttling at that date.
 7. [The sentiment run is done. The bottleneck isn't.](2026-11-10-the-sentiment-run-is-done.md) — completion of all sentiment shards, the first stance run, and a conservative throughput redesign.
 
-## Publishing notes
+## Research records
 
-The recurring style is first-person, clinically and scientifically literate, but relaxed enough to discuss things that broke and what I learned from them. Avoid inflated claims about artificial intelligence or a seamless research process. Keep operational milestones distinct from scientific validation. A model agreement percentage is not accuracy, and a structurally valid label is not a verified observation.
+The original tweets were collected through the earlier JOGL/TWINT study; `vaccination2.csv` is a subset of the consolidated master archive, not an independent data source. The [original collection record](../docs/COLLECTION_PROVENANCE.md) and [final computational results](../docs/FULL_CORPUS_RESULTS_2026-12-08.md) document the current analytical denominators.
 
-Never include private tweet text, usernames, source IDs, row-level data, original private model outputs or API credentials. Link the public evidence provided in each article. When reporting new progress, write a new date-stamped post and preserve earlier articles rather than silently rewriting the historical record.
-
-Companion technical records: [project history](../docs/PROJECT_HISTORY.md), [methods](../docs/RESEARCH_METHODS.md), [operations](../docs/PIPELINE_OPERATIONS.md) and [reference register](../docs/REFERENCES.md).
+[Project history](../docs/PROJECT_HISTORY.md) · [Research methods](../docs/RESEARCH_METHODS.md) · [Pipeline operations](../docs/PIPELINE_OPERATIONS.md) · [References](../docs/REFERENCES.md)

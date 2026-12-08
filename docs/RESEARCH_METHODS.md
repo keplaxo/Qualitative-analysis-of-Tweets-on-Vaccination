@@ -10,7 +10,7 @@ Successful coverage of the dataset does not constitute independent classifier va
 
 ## Original data collection
 
-The data were originally collected by the investigator through the [JOGL vaccination discourse project](https://app.jogl.io/project/20), using **TWINT** for retrospective vaccination-related Twitter keyword searches. Surviving code from 2019 identifies example search terms and date windows; full query logs and coverage cannot be reconstructed. [Published JOGL project history](https://doi.org/10.2196/32125) and [independent description of TWINT collection](https://aclanthology.org/2024.politicalnlp-1.pdf#page=101) corroborate the provenance.
+I originally collected the tweets through the [JOGL vaccination discourse project](https://app.jogl.io/project/20), using **TWINT** for retrospective vaccination-related Twitter keyword searches. Surviving code from 2019 identifies example search terms and date windows; full query logs and coverage cannot be reconstructed. [Published JOGL project history](https://doi.org/10.2196/32125) and [independent description of TWINT collection](https://aclanthology.org/2024.politicalnlp-1.pdf#page=101) corroborate the provenance.
 
 The historical `master.csv` is the principal compiled archive, and `vaccination2.csv` is a **subset of that master**. The 2026 workflow read both as overlapping input exports: **2,195,108 master rows + 89,973 subset rows = 2,285,081 processing rows**, not the same number of independently retrieved tweets. Exact-text grouping yielded **1,944,361 distinct strings**. Pooled occurrence-weighted estimates are affected by the repeated subset and cannot be interpreted as independent tweet-frequency estimates.
 

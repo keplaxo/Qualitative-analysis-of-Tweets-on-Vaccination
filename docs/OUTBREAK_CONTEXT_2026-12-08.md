@@ -47,9 +47,7 @@ Spearman rank correlations describe co-movement of **two annual aggregates**. Th
 
 The appropriate next phase is to use *private* tweet-level source data to derive a disease-specific topic ontology, verify geographic metadata and dates, and compare a validated, disease-specific outcome with matching weekly or monthly case/outbreak surveillance. Prespecify temporal lags, event-study controls, negative controls, source shifts and uncertainty metrics. Any observed relationship would remain subject to an epidemiologic design review.
 
-## Distribution package
 
-A v1.0 editorial research atlas, two-page brief, manuscript with outbreak subsection, poster, conference slides, interactive offline dashboard and source-attributed aggregate CSVs have been created. The dashboard uses only approved aggregate data and never requests raw tweet text. Public online hosting is a separate deployment decision; local interactive HTML and the reproducibility scripts are included in the distributable package.
 
 ## First-annual-change sensitivity
 
