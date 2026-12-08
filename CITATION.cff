@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use the research software, please cite the archived project and the relevant publication version. Model-generated sentiment and stance are not independently validated population estimates."
+type: software
+title: "Vaccination Tweet Sentiment and Exploratory Stance Research"
+authors:
+  - family-names: Olwit
+    given-names: William Kane
+version: 1.0.0
+date-released: 2026-12-08
+repository-code: https://github.com/keplaxo/Qualitative-analysis-of-Tweets-on-Vaccination
+abstract: "Reproducible private-corpus vaccination tweet analysis, approved public aggregate outputs, and historical ecological context with CDC U.S. measles and pertussis notifications. This software does not establish vaccine-hesitancy prevalence or outbreak causal effects."
